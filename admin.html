@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoDoar - Painel Admin</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">EcoDoar</div>
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="ranking.html">Ranking</a>
+        <div class="user-info"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="admin-container">
+      <div class="admin-header">
+        <h1>👨‍💼 Painel Administrativo</h1>
+        <p>Gerencie doações, usuários e sorteios</p>
+      </div>
+
+      <!-- Estatísticas Rápidas -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-box-value" id="totalUsuarios">0</div>
+          <div class="stat-box-label">Usuários Cadastrados</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-value" id="totalDoacoesAdmin">0</div>
+          <div class="stat-box-label">Doações Registradas</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-value" id="totalArrecadadoAdmin">R$ 0</div>
+          <div class="stat-box-label">Total Arrecadado</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-value" id="totalPontosAdmin">0</div>
+          <div class="stat-box-label">Pontos Distribuídos</div>
+        </div>
+      </div>
+
+      <!-- Abas -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="tab-doacoes">📋 Doações</button>
+        <button class="tab-btn" data-tab="tab-sorteios">🎉 Sorteios</button>
+        <button class="tab-btn" data-tab="tab-usuarios">👥 Usuários</button>
+        <button class="tab-btn" data-tab="tab-galeria">📸 Galeria</button>
+      </div>
+
+      <!-- Aba: Doações -->
+      <div id="tab-doacoes" class="tab-content active">
+        <div class="admin-section">
+          <div class="section-title">Histórico de Doações</div>
+          <div style="margin-bottom: 1rem;">
+            <button class="btn btn-primary" onclick="exportarDados('doacoes')">📥 Exportar Doações</button>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>CPF</th>
+                <th>Email</th>
+                <th>Tipo</th>
+                <th>Valor</th>
+                <th>Pontos</th>
+                <th>Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="6" style="text-align: center; padding: 2rem;">Carregando...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Aba: Sorteios -->
+      <div id="tab-sorteios" class="tab-content">
+        <!-- Sorteio Top 10 Geral -->
+        <div class="raffle-section" data-raffle="geral">
+          <div class="raffle-header">
+            <h2>🎲 Sorteio - Top 10 Geral</h2>
+          </div>
+          <div class="raffle-info">
+            <p><strong>Objetivo:</strong> Realizar sorteios entre os 10 doadores mais ativos do período geral</p>
+            <p><strong>Frequência:</strong> Mensal</p>
+            <p><strong>Prêmios:</strong> Brindes, descontos, experiências ou reconhecimento simbólico</p>
+          </div>
+
+          <div class="raffle-form">
+            <div class="raffle-form-group">
+              <label>Selecione o Vencedor</label>
+              <select>
+                <option value="">Carregando...</option>
+              </select>
+            </div>
+            <div class="raffle-form-group">
+              <label>Prêmio</label>
+              <input type="text" placeholder="Ex: Vale R$ 50 em ração">
+            </div>
+            <div class="raffle-form-group">
+              <label></label>
+              <button type="button" class="btn btn-primary" onclick="realizarSorteio('geral')" style="margin-top: 1.5rem;">Realizar Sorteio</button>
+            </div>
+          </div>
+
+          <div class="raffle-results"></div>
+        </div>
+
+        <!-- Sorteio Doadores Mensais -->
+        <div class="raffle-section" data-raffle="mensal">
+          <div class="raffle-header">
+            <h2>🎁 Sorteio - Doadores Mensais</h2>
+          </div>
+          <div class="raffle-info">
+            <p><strong>Objetivo:</strong> Realizar sorteios entre os doadores mais ativos do mês atual</p>
+            <p><strong>Frequência:</strong> Semanal</p>
+            <p><strong>Prêmios:</strong> Brindes especiais e reconhecimento</p>
+          </div>
+
+          <div class="raffle-form">
+            <div class="raffle-form-group">
+              <label>Selecione o Vencedor</label>
+              <select>
+                <option value="">Carregando...</option>
+              </select>
+            </div>
+            <div class="raffle-form-group">
+              <label>Prêmio</label>
+              <input type="text" placeholder="Ex: Certificado de Doador Destaque">
+            </div>
+            <div class="raffle-form-group">
+              <label></label>
+              <button type="button" class="btn btn-primary" onclick="realizarSorteio('mensal')" style="margin-top: 1.5rem;">Realizar Sorteio</button>
+            </div>
+          </div>
+
+          <div class="raffle-results"></div>
+        </div>
+      </div>
+
+      <!-- Aba: Usuários -->
+      <div id="tab-usuarios" class="tab-content">
+        <div class="admin-section">
+          <div class="section-title">Gerenciamento de Usuários</div>
+          <div style="margin-bottom: 1rem;">
+            <button class="btn btn-primary" onclick="exportarDados('usuarios')">📥 Exportar Usuários</button>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>CPF</th>
+                <th>Email</th>
+                <th>Telefone</th>
+                <th>Status</th>
+                <th>Pontos</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="usuariosTable">
+              <tr>
+                <td colspan="6" style="text-align: center; padding: 2rem;">Carregando...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Aba: Galeria -->
+      <div id="tab-galeria" class="tab-content">
+        <div class="admin-section">
+          <div class="section-title">Gerenciamento da Galeria</div>
+          
+          <div style="background-color: var(--cor-fundo); padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
+            <h3 style="color: var(--cor-primaria); margin-bottom: 1rem;">Adicionar Nova Foto</h3>
+            <div class="raffle-form">
+              <div class="raffle-form-group">
+                <label>Legenda/Descrição da Foto</label>
+                <input type="text" id="galleryCaption" placeholder="Ex: Doação de ração para o abrigo">
+              </div>
+              <div class="raffle-form-group">
+                <label>URL da Imagem</label>
+                <input type="text" id="galleryImageUrl" placeholder="Ex: https://exemplo.com/imagem.jpg">
+              </div>
+              <div class="raffle-form-group">
+                <label></label>
+                <button type="button" class="btn btn-primary" onclick="adicionarItemGaleria()" style="margin-top: 1.5rem;">Adicionar Foto</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="color: var(--cor-primaria); margin-bottom: 1rem; margin-top: 2rem;">Fotos da Galeria</h3>
+          <div id="galleryContainer" class="gallery-grid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de Edição de Usuário -->
+  <div id="editModalOverlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Editar Usuário</h2>
+        <button class="modal-close" onclick="fecharModalEdicao()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>CPF (Não editável)</label>
+          <input type="text" id="editCpf" disabled>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="editEmail">
+        </div>
+        <div class="form-group">
+          <label>Telefone</label>
+          <input type="tel" id="editTelefone">
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="editIsAdmin">
+            É Administrador?
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Nova Senha (deixe em branco para manter a atual)</label>
+          <input type="password" id="editNovaSenha" placeholder="Deixe em branco para manter a senha atual">
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn btn-primary" onclick="salvarEdicaoUsuario()" style="flex: 1;">Salvar</button>
+          <button class="btn btn-secondary" onclick="fecharModalEdicao()" style="flex: 1;">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 EcoDoar - Plataforma de Doações para Animais</p>
+    <p>Desenvolvido com 💚 para o meio ambiente e os animais de rua</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Atualizar admin
+    function atualizarEstatisticasAdmin() {
+      const usuarios = dataManager.getAllUsers();
+      const donations = dataManager.getAllDonations();
+
+      document.getElementById('totalUsuarios').textContent = usuarios.length;
+      document.getElementById('totalDoacoesAdmin').textContent = donations.length;
+
+      const totalArrecadado = donations.reduce((sum, d) => sum + parseFloat(d.valor || 0), 0);
+      document.getElementById('totalArrecadadoAdmin').textContent = formatarMoeda(totalArrecadado);
+
+      const totalPontos = donations.reduce((sum, d) => sum + (d.pontos || 0), 0);
+      document.getElementById('totalPontosAdmin').textContent = totalPontos;
+
+      // Carregar usuários
+      const usuariosTable = document.getElementById('usuariosTable');
+      if (usuariosTable) {
+        usuariosTable.innerHTML = '';
+        usuarios.forEach(user => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${formatarCPF(user.cpf)}</td>
+            <td>${user.email}</td>
+            <td>${formatarTelefone(user.telefone)}</td>
+            <td>${user.isAdmin ? '<span style="color: var(--cor-primaria); font-weight: bold;">Admin</span>' : '<span style="color: var(--cor-texto-claro);">Usuário</span>'}</td>
+            <td>
+              <div class="action-buttons">
+                <button class="btn-small btn-small-primary" onclick="alert('Editar: ' + '${user.email}')">Editar</button>
+                <button class="btn-small btn-small-danger" onclick="alert('Deletar: ' + '${user.email}')">Deletar</button>
+              </div>
+            </td>
+          `;
+          usuariosTable.appendChild(row);
+        });
+      }
+    }
+
+    atualizarEstatisticasAdmin();
+
+    setInterval(atualizarEstatisticasAdmin, 5000);
+  </script>
+</body>
+</html>

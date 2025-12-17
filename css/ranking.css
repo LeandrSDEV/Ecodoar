@@ -1,0 +1,259 @@
+/* ============================================
+   ESTILOS - PÁGINA DE RANKING
+   ============================================ */
+
+.ranking-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.ranking-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.ranking-header h1 {
+  color: var(--cor-primaria);
+  margin-bottom: 0.5rem;
+}
+
+.ranking-header p {
+  color: var(--cor-texto-claro);
+  font-size: 1.1rem;
+}
+
+.ranking-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid #ddd;
+  background-color: var(--cor-branco);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: var(--transicao);
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.filter-btn:hover {
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.filter-btn.active {
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  border-color: var(--cor-primaria);
+}
+
+.ranking-list {
+  background-color: var(--cor-branco);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #eee;
+  transition: var(--transicao);
+}
+
+.ranking-item:hover {
+  background-color: #f8f9fa;
+}
+
+.ranking-item:last-child {
+  border-bottom: none;
+}
+
+.ranking-position {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--cor-fundo);
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--cor-primaria);
+  margin-right: 1.5rem;
+  flex-shrink: 0;
+}
+
+.ranking-position.top-1 {
+  background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+  color: var(--cor-branco);
+  font-size: 1.5rem;
+}
+
+.ranking-position.top-2 {
+  background: linear-gradient(135deg, #bdc3c7 0%, #95a5a6 100%);
+  color: var(--cor-branco);
+  font-size: 1.3rem;
+}
+
+.ranking-position.top-3 {
+  background: linear-gradient(135deg, #cd7f32 0%, #b8860b 100%);
+  color: var(--cor-branco);
+  font-size: 1.3rem;
+}
+
+.ranking-info {
+  flex-grow: 1;
+}
+
+.ranking-name {
+  font-weight: 600;
+  color: var(--cor-texto);
+  margin-bottom: 0.25rem;
+}
+
+.ranking-email {
+  font-size: 0.9rem;
+  color: var(--cor-texto-claro);
+}
+
+.ranking-stats {
+  display: flex;
+  gap: 2rem;
+  margin-right: 1.5rem;
+  text-align: right;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.stat-value {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--cor-primaria);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--cor-texto-claro);
+}
+
+.ranking-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--cor-primaria);
+  color: var(--cor-branco);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ranking-badge.monthly {
+  background-color: var(--cor-aviso);
+}
+
+.ranking-badge.weekly {
+  background-color: #3498db;
+}
+
+.empty-ranking {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--cor-texto-claro);
+}
+
+.empty-ranking-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.podium-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.podium-card {
+  background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-primaria-escura) 100%);
+  color: var(--cor-branco);
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+  position: relative;
+}
+
+.podium-card.second {
+  transform: translateY(10px);
+}
+
+.podium-card.third {
+  transform: translateY(10px);
+}
+
+.podium-position {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.podium-name {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.podium-points {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.podium-label {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .ranking-container {
+    padding: 0 1rem;
+  }
+
+  .ranking-item {
+    flex-direction: column;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .ranking-position {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+
+  .ranking-stats {
+    margin-right: 0;
+    margin-bottom: 1rem;
+    justify-content: center;
+  }
+
+  .ranking-filters {
+    justify-content: center;
+  }
+
+  .podium-section {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .podium-card.second,
+  .podium-card.third {
+    transform: translateY(0);
+  }
+}

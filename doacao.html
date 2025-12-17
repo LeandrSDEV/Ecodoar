@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoDoar - Fazer Doação</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/doacao.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">EcoDoar</div>
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="doacao.html">Fazer Doação</a>
+        <a href="ranking.html">Ranking</a>
+        <div class="user-info"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="donation-container">
+      <div class="donation-header">
+        <h1>Fazer uma Doação</h1>
+        <p>Escolha como deseja contribuir para ajudar animais de rua</p>
+      </div>
+
+      <!-- Tipos de Doação -->
+      <div class="donation-types">
+        <div class="donation-type-card" data-tipo="financeira">
+          <div class="donation-type-icon">💰</div>
+          <h3>Doação Financeira</h3>
+          <p>Contribua com valores em dinheiro</p>
+        </div>
+        <div class="donation-type-card" data-tipo="alimentos">
+          <div class="donation-type-icon">🍖</div>
+          <h3>Alimentos</h3>
+          <p>Rações e alimentos para animais</p>
+        </div>
+        <div class="donation-type-card" data-tipo="roupas">
+          <div class="donation-type-icon">🧥</div>
+          <h3>Roupas e Acessórios</h3>
+          <p>Colchonetes, cobertores, coleiras</p>
+        </div>
+        <div class="donation-type-card" data-tipo="medicamentos">
+          <div class="donation-type-icon">💊</div>
+          <h3>Medicamentos</h3>
+          <p>Remédios e suplementos veterinários</p>
+        </div>
+        <div class="donation-type-card" data-tipo="brinquedos">
+          <div class="donation-type-icon">🎾</div>
+          <h3>Brinquedos</h3>
+          <p>Brinquedos e enriquecimento</p>
+        </div>
+        <div class="donation-type-card" data-tipo="outros">
+          <div class="donation-type-icon">📦</div>
+          <h3>Outros Itens</h3>
+          <p>Qualquer outra contribuição</p>
+        </div>
+      </div>
+
+      <!-- Formulário de Doação -->
+      <form id="doacaoForm" class="donation-form">
+        <input type="hidden" id="tipoDoacaoInput">
+
+        <div class="form-section">
+          <h3 class="form-section-title">Informações da Doação</h3>
+
+          <div class="form-group">
+            <label>Tipo de Doação</label>
+            <p style="color: var(--cor-primaria); font-weight: 600;" id="tipoSelecionado">Selecione um tipo acima</p>
+          </div>
+
+          <div class="form-group">
+            <label for="valorInput">Valor ou Quantidade</label>
+            <input type="number" id="valorInput" placeholder="0.00" step="0.01" min="0" required>
+            <small style="color: var(--cor-texto-claro);">Para doações não-financeiras, informe a quantidade ou valor estimado</small>
+          </div>
+
+          <div class="form-group">
+            <label>Valores Sugeridos</label>
+            <div class="donation-amount-options">
+              <button type="button" class="amount-btn" data-valor="10">R$ 10</button>
+              <button type="button" class="amount-btn" data-valor="25">R$ 25</button>
+              <button type="button" class="amount-btn" data-valor="50">R$ 50</button>
+              <button type="button" class="amount-btn" data-valor="100">R$ 100</button>
+              <button type="button" class="amount-btn" data-valor="250">R$ 250</button>
+              <button type="button" class="amount-btn" data-valor="500">R$ 500</button>
+            </div>
+          </div>
+
+          <div class="points-info">
+            <strong>💡 Dica:</strong> Quanto maior sua doação, mais pontos você ganha! Esses pontos o colocam no ranking e aumentam suas chances nos sorteios.
+          </div>
+
+          <div class="form-group">
+            <label for="descricaoInput">Descrição (Opcional)</label>
+            <textarea id="descricaoInput" placeholder="Adicione detalhes sobre sua doação..."></textarea>
+          </div>
+        </div>
+
+        <!-- Resumo da Doação -->
+        <div class="donation-summary">
+          <div class="summary-item">
+            <span>Tipo de Doação:</span>
+            <strong>-</strong>
+          </div>
+          <div class="summary-item">
+            <span>Valor:</span>
+            <strong>R$ 0,00</strong>
+          </div>
+          <div class="summary-item">
+            <span>Pontos Ganhos:</span>
+            <strong>0 pontos</strong>
+          </div>
+          <div class="summary-total">
+            <span>Total de Pontos:</span>
+            <span>0 🏆</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-donate">Confirmar Doação</button>
+      </form>
+
+      <!-- Informações Adicionais -->
+      <div style="margin-top: 3rem; padding: 2rem; background-color: #f8f9fa; border-radius: 10px;">
+        <h3 style="color: var(--cor-primaria); margin-bottom: 1rem;">ℹ️ Como Funciona</h3>
+        <ul style="color: var(--cor-texto-claro); line-height: 1.8;">
+          <li><strong>Registre sua doação:</strong> Preencha o formulário com os detalhes da sua contribuição</li>
+          <li><strong>Ganhe pontos:</strong> Cada doação gera pontos baseado no tipo e valor</li>
+          <li><strong>Suba no ranking:</strong> Compete com outros doadores e ganhe destaque</li>
+          <li><strong>Participe de sorteios:</strong> Os doadores mais ativos têm chances de ganhar prêmios</li>
+          <li><strong>Transparência total:</strong> Todas as doações são registradas e rastreáveis</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 EcoDoar - Plataforma de Doações para Animais</p>
+    <p>Desenvolvido com 💚 para o meio ambiente e os animais de rua</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Atualizar tipo selecionado
+    document.querySelectorAll('.donation-type-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const tipo = this.dataset.tipo;
+        const tipoFormatado = tipo.charAt(0).toUpperCase() + tipo.slice(1);
+        document.getElementById('tipoSelecionado').textContent = tipoFormatado;
+      });
+    });
+  </script>
+</body>
+</html>

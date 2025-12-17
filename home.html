@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoDoar - Home</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">EcoDoar</div>
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="doacao.html">Fazer Doação</a>
+        <a href="ranking.html">Ranking</a>
+        <div class="user-info"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-icon">🌍</div>
+      <h1>Bem-vindo ao EcoDoar</h1>
+      <p>Sua plataforma de doações para ajudar animais de rua e proteger o meio ambiente</p>
+    </section>
+
+    <!-- Missão -->
+    <section class="mission-section">
+      <h2 class="section-title">Nossa Missão</h2>
+      <div class="mission-cards">
+        <div class="mission-card">
+          <div class="mission-card-icon">🐕</div>
+          <h3>Cuidar de Animais</h3>
+          <p>Ajudamos cães e gatos de rua através de doações de alimentos, medicamentos e abrigo.</p>
+        </div>
+        <div class="mission-card">
+          <div class="mission-card-icon">🌱</div>
+          <h3>Proteger o Meio Ambiente</h3>
+          <p>Cada doação contribui para um planeta mais verde e sustentável.</p>
+        </div>
+        <div class="mission-card">
+          <div class="mission-card-icon">🤝</div>
+          <h3>Unir Comunidades</h3>
+          <p>Conectamos doadores e beneficiários em uma rede de solidariedade.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- História -->
+    <section class="story-section">
+      <h2 class="section-title">Nossa História</h2>
+      <div class="story-content">
+        <p>
+          O <strong>EcoDoar</strong> nasceu de uma simples ideia: criar uma plataforma que facilitasse as doações para animais de rua e promovesse a sustentabilidade ambiental. Percebemos que muitas pessoas queriam ajudar, mas não sabiam por onde começar ou como acompanhar o impacto de suas contribuições.
+        </p>
+        
+        <p>
+          Em 2024, um grupo de estudantes apaixonados por tecnologia e bem-estar animal decidiu transformar essa visão em realidade. Desenvolvemos o EcoDoar como uma solução inovadora que combina <strong>solidariedade, gamificação e responsabilidade ambiental</strong>.
+        </p>
+        
+        <p>
+          Através do sistema de <strong>pontos e rankings</strong>, queremos motivar as pessoas a doarem regularmente, criando uma competição saudável onde todos ganham. Os doadores mais ativos são reconhecidos e têm a chance de participar de sorteios especiais com prêmios simbólicos e experiências únicas.
+        </p>
+        
+        <p>
+          Cada doação realizada no EcoDoar é registrada e rastreada, garantindo transparência total. Nosso objetivo é não apenas arrecadar recursos, mas também <strong>conscientizar a comunidade sobre a importância do cuidado com animais e do respeito ao meio ambiente</strong>.
+        </p>
+        
+        <p>
+          Acreditamos que pequenas ações, quando unidas, podem gerar grandes mudanças. Você está convidado a fazer parte dessa jornada!
+        </p>
+      </div>
+    </section>
+
+    <!-- Estatísticas -->
+    <section class="stats-section">
+      <div class="stat-card">
+        <div class="stat-number" id="totalDoadores">0</div>
+        <div class="stat-label">Doadores Ativos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalDoacoes">0</div>
+        <div class="stat-label">Doações Realizadas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalArrecadado">R$ 0</div>
+        <div class="stat-label">Total Arrecadado</div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+      <h2>Pronto para fazer a diferença?</h2>
+      <p>Comece a contribuir agora e veja seu impacto no ranking de doadores</p>
+      <div class="cta-buttons">
+        <a href="doacao.html" class="btn-cta btn-cta-primary">Fazer Doação</a>
+        <a href="ranking.html" class="btn-cta btn-cta-secondary">Ver Ranking</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 EcoDoar - Plataforma de Doações para Animais</p>
+    <p>Desenvolvido com 💚 para o meio ambiente e os animais de rua</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Atualizar estatísticas
+    function atualizarEstatisticas() {
+      const donations = dataManager.getAllDonations();
+      const usuarios = dataManager.getAllUsers();
+
+      // Total de doadores (usuários com doações)
+      const doadores = new Set(donations.map(d => d.cpf)).size;
+      document.getElementById('totalDoadores').textContent = doadores;
+
+      // Total de doações
+      document.getElementById('totalDoacoes').textContent = donations.length;
+
+      // Total arrecadado
+      const total = donations.reduce((sum, d) => sum + parseFloat(d.valor || 0), 0);
+      document.getElementById('totalArrecadado').textContent = formatarMoeda(total);
+    }
+
+    // Chamar ao carregar a página
+    atualizarEstatisticas();
+
+    // Atualizar a cada 5 segundos (para demonstração)
+    setInterval(atualizarEstatisticas, 5000);
+  </script>
+</body>
+</html>

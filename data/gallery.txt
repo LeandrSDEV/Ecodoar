@@ -1,0 +1,4 @@
+ID|CAPTION|IMAGE_URL|DATE
+1|Primeira doação de ração para o abrigo "Patas Felizes"|img/galeria_1.jpg|2025-10-20
+2|Voluntário posando com cães resgatados|img/galeria_2.jpg|2025-10-25
+3|Entrega de medicamentos na clínica veterinária parceira|img/galeria_3.jpg|2025-10-28
